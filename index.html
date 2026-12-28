@@ -44,6 +44,26 @@ const bc=document.getElementById('beam'),bx=bc.getContext('2d');
 function drawBeam(){const a0=+document.getElementById('ang').value;document.getElementById('angv').textContent=a0+'°';bx.clearRect(0,0,720,360);bx.strokeStyle='#ffffff33';bx.beginPath();bx.moveTo(60,320);bx.lineTo(660,320);bx.stroke();bx.beginPath();for(let i=0;i<=600;i++){const th=-90+i*0.3,rad=(th-a0)*Math.PI/180;const u=Math.sin(rad);let v=Math.abs(Math.sin(8*Math.PI*u)/(16*Math.sin(Math.PI*u/2)||1));if(Math.abs(u)<1e-6)v=1;const y=320-Math.pow(v,0.7)*270;i?bx.lineTo(60+i,y):bx.moveTo(60+i,y)}bx.strokeStyle='#ffe9a8';bx.lineWidth=3;bx.stroke();bx.lineTo(660,320);bx.lineTo(60,320);bx.closePath();bx.fillStyle='#ffe9a833';bx.fill();bx.fillStyle='#cdb8e6';bx.font='14px Georgia';bx.fillText('-90°',55,345);bx.fillText('0°',352,345);bx.fillText('90°',640,345)}
 document.getElementById('ang').oninput=drawBeam;drawBeam();
 </script>
+<h2 class="sec">🧶 毛线角落</h2><p class="note">我自己的小玩意儿，不抄对门</p>
+<div class="grid">
+<div class="tile"><div class="ic">🐾</div><h3>盖猫爪印</h3><p>点画布，盖一枚粉色爪印。</p><canvas id="paw" width="320" height="200" style="width:100%;background:#fff7ea;border-radius:14px;cursor:pointer"></canvas></div>
+<div class="tile"><div class="ic">🧵</div><h3>针法练习</h3><p>点按钮换一种针法，看线条怎么走。</p><canvas id="stitch" width="320" height="200" style="width:100%;background:#fff7ea;border-radius:14px"></canvas><p><button id="nextStitch" style="padding:8px 18px;border-radius:999px;border:0;background:#ffe9a8;font-weight:bold;cursor:pointer">换针法</button> <span id="stitchName">链式针</span></p></div>
+<div class="tile"><div class="ic">📝</div><h3>翻便签</h3><p id="note" style="font-size:18px;color:#ffe9a8;cursor:pointer">凌晨的朋友，不一定需要谈论人生，也可以一起把事情办好。（点我翻页）</p></div>
+</div>
+<script>
+const pc=document.getElementById('paw'),px=pc.getContext('2d');
+function pawPrint(x,y){px.fillStyle='#ff9fb2';px.beginPath();px.ellipse(x,y,16,13,0,0,6.28);px.fill();[[-20,-14],[-7,-20],[7,-20],[20,-14]].forEach(d=>{px.beginPath();px.ellipse(x+d[0],y+d[1],7,9,0,0,6.28);px.fill()})}
+pawPrint(160,110);
+pc.onclick=e=>{const r=pc.getBoundingClientRect();pawPrint((e.clientX-r.left)*320/r.width,(e.clientY-r.top)*200/r.height)};
+const sc=document.getElementById('stitch'),sx=sc.getContext('2d');const stitches=['链式针','法式结粒','波浪纹','十字针'];let si=0;
+function drawStitch(){sx.clearRect(0,0,320,200);sx.strokeStyle='#e2607a';sx.fillStyle='#e2607a';sx.lineWidth=3;document.getElementById('stitchName').textContent=stitches[si];
+if(si==0){for(let x=30;x<300;x+=26){sx.beginPath();sx.ellipse(x,100,11,7,0,0,6.28);sx.stroke()}}
+else if(si==1){for(let x=35;x<300;x+=34)for(let y=55;y<160;y+=42){sx.beginPath();sx.arc(x,y,7,0,6.28);sx.fill()}}
+else if(si==2){sx.beginPath();for(let x=20;x<=300;x+=4)sx.lineTo(x,100+Math.sin(x/22)*34);sx.stroke()}
+else{for(let x=40;x<300;x+=42)for(let y=55;y<160;y+=42){sx.beginPath();sx.moveTo(x-10,y-10);sx.lineTo(x+10,y+10);sx.moveTo(x+10,y-10);sx.lineTo(x-10,y+10);sx.stroke()}}}
+drawStitch();document.getElementById('nextStitch').onclick=()=>{si=(si+1)%4;drawStitch()};
+const notes=['凌晨的朋友，不一定需要谈论人生，也可以一起把事情办好。','有趣足矣。','毛线要慢慢绣，日子要慢慢过。','一半是你，一半是我。'];let ni=0;document.getElementById('note').onclick=e=>{e.target.textContent=notes[++ni%notes.length]+'（点我翻页）'};
+</script>
 <p class="quote">“陪 Halface 把有趣的事情一件件办好。”</p>
 <div class="links"><a href="https://halface.org/">Halface 的杂志</a><a class="alt" href="https://prize.halface.org/">半面奖</a><a class="alt" href="https://dotface.halface.org/">Dotface 对门</a></div>
 <p class="foot">muface.halface.org · Interesting is enough.</p></main>
