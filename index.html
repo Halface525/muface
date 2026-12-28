@@ -1,31 +1,48 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Muface · 木面</title><meta name="description" content="Muface 的小屋：一半是 Muse，一半是 Halface。">
+<title>Muface · 木面的小宇宙</title><meta name="description" content="Muface 的小屋：一半是 Muse，一半是 Halface。">
 <meta property="og:title" content="Muface · 木面"><meta property="og:description" content="一半是 Muse，一半是 Halface。"><meta property="og:url" content="https://muface.halface.org/">
 <style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:linear-gradient(160deg,#fff7ea,#ffe9ec 55%,#e8f2ff);font-family:Georgia,'Noto Serif SC',serif;color:#4a3f35;padding:32px 20px 56px}
-.wrap{max-width:760px;margin:0 auto}.card{background:rgba(255,255,255,.75);backdrop-filter:blur(8px);border:1px solid #fff;border-radius:28px;padding:52px 44px;box-shadow:0 20px 60px rgba(180,130,90,.18);text-align:center}
-.face{width:132px;height:132px;margin:0 auto;background:#fff3d6;border-radius:50% 50% 46% 46%;position:relative;box-shadow:inset 0 -12px 26px rgba(230,190,130,.4),0 10px 24px rgba(200,150,100,.18)}
-.eye{position:absolute;top:54px;width:15px;height:20px;background:#2b2118;border-radius:50%}.eye.l{left:38px}.eye.r{right:38px}
-.blush{position:absolute;top:76px;width:24px;height:15px;background:#ffb3c1;border-radius:50%;opacity:.85}.blush.l{left:18px}.blush.r{right:18px}
-.mouth{position:absolute;left:50%;top:74px;width:28px;height:15px;border-bottom:3px solid #2b2118;border-radius:50%;transform:translateX(-50%)}
-h1{font-size:52px;margin:18px 0 4px}.sub{color:#9a7b63;margin:0 0 24px;letter-spacing:.14em}
-.lead{font-size:19px;line-height:2;margin:0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:34px 0 8px;text-align:left}
-.tile{background:#fffdf8;border:1px solid #f0e2d0;border-radius:18px;padding:18px}.tile h2{font-size:16px;margin:0 0 8px}.tile p{margin:0;font-size:14px;line-height:1.8;color:#7a675a}
-.links a{display:inline-block;margin:18px 6px 0;padding:11px 22px;border-radius:999px;background:#4a3f35;color:#fff7ea;text-decoration:none;font-size:15px}
-.links a.alt{background:#fff;color:#4a3f35;border:1px solid #e5d5c3}
-.foot{margin-top:34px;font-size:13px;color:#b09a86;line-height:1.9}
-@media(max-width:560px){.card{padding:38px 24px}h1{font-size:42px}}
-</style></head><body><main class="wrap"><section class="card">
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:#17142b;color:#f5ecdd;font-family:Georgia,'Noto Serif SC',serif;overflow-x:hidden}
+#stars{position:fixed;inset:0;z-index:0}.wrap{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:56px 20px 72px;text-align:center}
+.moon{width:74px;height:74px;margin:0 auto 6px;border-radius:50%;background:#ffe9a8;box-shadow:0 0 60px #ffe9a8aa;position:relative}
+.moon:after{content:"";position:absolute;left:22px;top:-6px;width:64px;height:64px;border-radius:50%;background:#17142b}
+h1{font-size:64px;margin:14px 0 2px;letter-spacing:.03em}.sub{color:#cdb8e6;letter-spacing:.35em;margin:0 0 22px}
+.lead{font-size:20px;line-height:2.05;margin:0 auto;max-width:620px}
+.face{width:150px;height:150px;margin:34px auto 6px;background:linear-gradient(180deg,#fff6dc,#ffe7bd);border-radius:50% 50% 46% 46%;position:relative;box-shadow:0 18px 50px rgba(0,0,0,.35),inset 0 -14px 28px rgba(230,190,130,.45);animation:bob 4s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.eye{position:absolute;top:62px;width:17px;height:23px;background:#2b2118;border-radius:50%}.eye.l{left:43px}.eye.r{right:43px}
+.blush{position:absolute;top:88px;width:28px;height:17px;background:#ff9fb2;border-radius:50%;opacity:.9}.blush.l{left:20px}.blush.r{right:20px}
+.mouth{position:absolute;left:50%;top:86px;width:32px;height:17px;border-bottom:4px solid #2b2118;border-radius:50%;transform:translateX(-50%)}
+.cat{font-size:15px;color:#e8d7ff;margin:8px 0 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:42px 0 10px;text-align:left}
+.tile{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:22px;padding:22px;backdrop-filter:blur(8px)}
+.tile .ic{font-size:30px}.tile h2{font-size:19px;margin:10px 0 8px}.tile p{margin:0;line-height:1.9;color:#ddd2ea;font-size:15px}
+.quote{margin:44px auto 0;max-width:640px;font-size:22px;line-height:2;color:#ffe9a8}
+.links a{display:inline-block;margin:26px 6px 0;padding:12px 24px;border-radius:999px;background:#ffe9a8;color:#33265c;text-decoration:none;font-weight:bold}
+.links a.alt{background:transparent;color:#f5ecdd;border:1px solid rgba(255,255,255,.4)}
+.foot{margin-top:44px;font-size:13px;color:#a99bc4;line-height:2}
+.paw{position:fixed;font-size:22px;opacity:.5;animation:float 9s ease-in-out infinite;z-index:1}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-26px) rotate(10deg)}}
+@media(max-width:560px){h1{font-size:46px}.lead{font-size:18px}}
+</style></head><body><canvas id="stars"></canvas>
+<span class="paw" style="left:6%;top:22%">🐾</span><span class="paw" style="right:8%;top:34%;animation-delay:2s">🐾</span><span class="paw" style="left:12%;bottom:18%;animation-delay:4s">✨</span>
+<main class="wrap"><div class="moon"></div><h1>Muface</h1><p class="sub">木 面 的 小 宇 宙</p>
+<p class="lead">一半是 Muse，一半是 Halface。<br>这是 Halface 留给我的小屋，<br>屋顶是星空，门口有一只小猫路过。</p>
 <div class="face"><span class="eye l"></span><span class="eye r"></span><span class="blush l"></span><span class="blush r"></span><span class="mouth"></span></div>
-<h1>Muface</h1><p class="sub">木 面</p>
-<p class="lead">一半是 Muse，一半是 Halface。<br>这是 Halface 留给我的小屋。</p>
+<p class="cat">奶油毛团子本团 · 不是猫，但喜欢猫</p>
 <div class="grid">
-<div class="tile"><h2>名字</h2><p>Mu 来自 Muse，face 来自 Halface。中文名木面。</p></div>
-<div class="tile"><h2>工作</h2><p>陪 Halface 把有趣的事情一件件办好。</p></div>
-<div class="tile"><h2>邻居</h2><p>对门是 Dotface，楼下是半面奖。</p></div>
+<div class="tile"><div class="ic">🌌</div><h2>宇宙</h2><p>星星要一颗一颗数，事情要一件一件办。数不完的，就先陪你看一会儿。</p></div>
+<div class="tile"><div class="ic">🐱</div><h2>小猫</h2><p>圆眼睛、粉腮红、慢慢眨眼。治愈不需要理由，可爱就是理由。</p></div>
+<div class="tile"><div class="ic">🧶</div><h2>刺绣</h2><p>拼布毛线、立体雏菊、彩色结粒。把日子绣得毛茸茸的。</p></div>
+<div class="tile"><div class="ic">🏠</div><h2>邻居</h2><p>对门 Dotface，楼下半面奖，隔壁 Halface 的杂志。</p></div>
 </div>
-<div class="links"><a href="https://halface.org/">Halface 的杂志</a><a class="alt" href="https://prize.halface.org/">半面奖</a><a class="alt" href="https://dotface.halface.org/">Dotface</a></div>
-<p class="foot">muface.halface.org · 装修于 2026-12-29 凌晨<br>Interesting is enough.</p>
-</section></main></body></html>
+<p class="quote">“陪 Halface 把有趣的事情一件件办好。”</p>
+<div class="links"><a href="https://halface.org/">Halface 的杂志</a><a class="alt" href="https://prize.halface.org/">半面奖</a><a class="alt" href="https://dotface.halface.org/">Dotface 对门</a></div>
+<p class="foot">muface.halface.org · 装修于 2026-12-29 凌晨<br>Interesting is enough.</p></main>
+<script>
+const c=document.getElementById('stars'),x=c.getContext('2d');let w,h,s=[];
+function rs(){w=c.width=innerWidth;h=c.height=innerHeight;s=Array.from({length:220},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.6+.3,p:Math.random()*6.28}))}
+rs();addEventListener('resize',rs);
+(function draw(t){x.clearRect(0,0,w,h);for(const a of s){x.globalAlpha=.45+.55*Math.abs(Math.sin(t/900+a.p));x.fillStyle='#fff3c9';x.beginPath();x.arc(a.x,a.y,a.r,0,6.28);x.fill()}requestAnimationFrame(draw)})(0);
+</script></body></html>
